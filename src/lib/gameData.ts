@@ -201,22 +201,6 @@ const BOSSES = [
       { id: "admin",     label: "Review the Brand",  damage: 100, xp: 70 },
     ],
   },
-  {
-    id: "hospital",
-    name: "Hospital Management System",
-    emoji: "🏥",
-    hp: 300,
-    difficulty: "ELITE",
-    stack: ["React", "Node.js", "PostgreSQL", "Express"],
-    description: "Full-stack hospital management with patient records, scheduling, and admin dashboards.",
-    url: "https://hospital-management-system-phi.vercel.app",
-    github: "https://github.com/jaykimsly/Hospital-Management-System",
-    attacks: [
-      { id: "patients",   label: "Patient Records",   damage: 100, xp: 70 },
-      { id: "scheduling", label: "Scheduling System", damage: 100, xp: 70 },
-      { id: "live",       label: "Visit Live Demo",   damage: 100, xp: 80 },
-    ],
-  },
 ];
 
 const findProject = (name: string, url: string | null) =>
