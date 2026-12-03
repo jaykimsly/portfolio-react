@@ -133,6 +133,23 @@ export const CATEGORY_COLORS: Record<SkillCategory, string> = {
 // ── Level 3: Boss Projects ────────────────────────────────────
 export const BOSS_PROJECTS = [
   {
+    id: "rack_tracker",
+    name: "Rack Tracker",
+    emoji: "🎱",
+    hp: 400,
+    difficulty: "LEGENDARY",
+    stack: ["React", "TypeScript", "Supabase", "Vercel", "AI SDK"],
+    description: "Pool match tracker: score 9-ball and blackball on your phone, film every match as proof, and browse every venue and table in town, with an AI help assistant.",
+    url: "https://racktracker.jaykimsly.co.za",
+    github: null,
+    attacks: [
+      { id: "scoring", label: "Score a Blackball Frame", damage: 100, xp: 80 },
+      { id: "video",   label: "Replay a Shot on Video",  damage: 100, xp: 80 },
+      { id: "tables",  label: "Inspect Table Proof",     damage: 100, xp: 60 },
+      { id: "live",    label: "Visit Live Site",         damage: 100, xp: 80 },
+    ],
+  },
+  {
     id: "portfolio_gateway",
     name: "Portfolio Hub",
     emoji: "🌐",
