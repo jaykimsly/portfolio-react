@@ -4,6 +4,9 @@ import { usePlayerStore } from "../../store/playerStore";
 import { PLAYER_CLASSES, type PlayerClass } from "../../lib/constants";
 import { ParticleField } from "../../components/effects/ParticleField";
 import { GlassCard, GlowButton } from "../../components/ui/GameUI";
+import { content } from "../../content/content";
+
+const { person } = content;
 
 export function BootScreen() {
   const { initFromGateway, startGame, playerName, visitorId } = usePlayerStore();
@@ -61,14 +64,22 @@ export function BootScreen() {
               transition={{ type: "spring", stiffness: 260, damping: 20, delay: 0.1 }}
               className="relative inline-block mb-8"
             >
-              <div className="w-24 h-24 rounded-2xl flex items-center justify-center text-5xl mx-auto relative"
-                style={{
-                  background: "linear-gradient(135deg, rgba(59,130,246,0.2), rgba(139,92,246,0.2))",
-                  border: "1px solid rgba(59,130,246,0.3)",
-                  boxShadow: "0 0 40px rgba(59,130,246,0.2), 0 0 80px rgba(139,92,246,0.1), inset 0 1px 0 rgba(255,255,255,0.1)"
-                }}>
-                🎮
-              </div>
+              {person.logo ? (
+                <img
+                  src={person.logo} alt={`${person.name} logo`} width={96} height={96}
+                  className="w-24 h-24 rounded-2xl mx-auto relative"
+                  style={{ boxShadow: "0 0 40px rgba(245,158,11,0.25), 0 0 80px rgba(139,92,246,0.12)" }}
+                />
+              ) : (
+                <div className="w-24 h-24 rounded-2xl flex items-center justify-center text-5xl mx-auto relative"
+                  style={{
+                    background: "linear-gradient(135deg, rgba(59,130,246,0.2), rgba(139,92,246,0.2))",
+                    border: "1px solid rgba(59,130,246,0.3)",
+                    boxShadow: "0 0 40px rgba(59,130,246,0.2), 0 0 80px rgba(139,92,246,0.1), inset 0 1px 0 rgba(255,255,255,0.1)"
+                  }}>
+                  🎮
+                </div>
+              )}
               <div className="absolute inset-0 rounded-2xl float" style={{ background: "transparent" }} />
             </motion.div>
 

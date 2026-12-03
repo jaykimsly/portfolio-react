@@ -2,6 +2,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import * as RadixProgress from "@radix-ui/react-progress";
 import { usePlayerStore } from "../../store/playerStore";
 import { WORLD_THEMES } from "../../lib/constants";
+import { content } from "../../content/content";
 
 export function HUD() {
   const { playerName, xp, level, rank, rankColor, nextThreshold, playerClass, currentLevel, gameStatus } = usePlayerStore();
@@ -31,24 +32,31 @@ export function HUD() {
           className="glass-strong rounded-2xl px-4 py-3 min-w-[200px]"
           style={{ boxShadow: `0 4px 24px ${rankColor}18, inset 0 1px 0 rgba(255,255,255,0.07)` }}
         >
-          {/* Rank badge */}
-          <div className="flex items-center gap-2 mb-2">
-            <span
-              className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-lg"
-              style={{ background: rankColor + "20", border: `1px solid ${rankColor}35`, color: rankColor }}
-            >
-              {rank}
-            </span>
-            <span className="text-zinc-500 text-xs font-mono">Lv. {level}</span>
+          <div className="flex items-center gap-3">
+            {content.person.logo && (
+              <img src={content.person.logo} alt="" width={36} height={36} className="hidden sm:block w-9 h-9 rounded-lg flex-shrink-0" />
+            )}
+            <div className="min-w-0">
+              {/* Rank badge */}
+              <div className="flex items-center gap-2 mb-2">
+                <span
+                  className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-lg"
+                  style={{ background: rankColor + "20", border: `1px solid ${rankColor}35`, color: rankColor }}
+                >
+                  {rank}
+                </span>
+                <span className="text-zinc-500 text-xs font-mono">Lv. {level}</span>
+              </div>
+              <p className="text-white font-bold text-base truncate max-w-[160px] leading-tight">
+                {playerName}
+              </p>
+              {playerClass && (
+                <p className="text-zinc-500 text-xs mt-1">
+                  {classEmoji[playerClass]} {playerClass.replace(/_/g, " ")}
+                </p>
+              )}
+            </div>
           </div>
-          <p className="text-white font-bold text-base truncate max-w-[160px] leading-tight">
-            {playerName}
-          </p>
-          {playerClass && (
-            <p className="text-zinc-500 text-xs mt-1">
-              {classEmoji[playerClass]} {playerClass.replace(/_/g, " ")}
-            </p>
-          )}
         </motion.div>
 
         {/* ── World badge ── */}

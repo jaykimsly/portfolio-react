@@ -10,7 +10,7 @@
       "isiZulu",
       "siSwati"
     ],
-    "profileImage": "https://res.cloudinary.com/jaykimsly/image/upload/v1668129061/Portfolio/2017-06-19-15-34-49-383_e2hhjo.jpg",
+    "profileImage": "https://www.jaykimsly.co.za/images/joachim.jpg",
     "aboutImage": "https://res.cloudinary.com/jaykimsly/image/upload/v1668129061/Portfolio/IMG_20200922_090340_w8hwc3.jpg",
     "siteUrl": "https://www.jaykimsly.co.za",
     "summary": "Full stack software developer building practical, scalable web applications across frontend, backend, databases and the cloud.",
@@ -25,7 +25,15 @@
       "My experience covers enterprise web development with C# and ASP.NET, frontends in Vue.js, Angular and React, Node.js backends, SQL Server and PostgreSQL databases, Azure Function Apps, and deployment through Azure DevOps.",
       "I do my best work on hard problems: improving systems end to end and shipping clean code that does what the business needs. I review code across teams, mentor developers and help unblock technical work.",
       "I'm open to permanent roles and contract work, and I also help small businesses with computer repair, IT advice, websites and custom applications. Call or WhatsApp me."
-    ]
+    ],
+    "logo": "https://www.jaykimsly.co.za/brand/logo.svg",
+    "icons": {
+      "favicon32": "https://www.jaykimsly.co.za/brand/favicon-32.png",
+      "appleTouch": "https://www.jaykimsly.co.za/brand/apple-touch-icon.png",
+      "icon192": "https://www.jaykimsly.co.za/brand/icon-192.png",
+      "icon512": "https://www.jaykimsly.co.za/brand/icon-512.png"
+    },
+    "ogImage": "https://www.jaykimsly.co.za/og/www.png"
   },
   "phones": [
     {
@@ -271,7 +279,7 @@
   "projects": [
     {
       "name": "Rack Tracker",
-      "description": "Pool match tracker: score 9-ball and blackball on your phone, film every match as proof, and browse every venue and table in town, with an AI help assistant.",
+      "description": "Mobile web app for pool players: score 9-ball and English blackball matches on your phone, film them as proof, and browse every venue and table in town.",
       "language": "TypeScript",
       "tags": [
         "web-app",
@@ -282,26 +290,103 @@
       "url": "https://racktracker.jaykimsly.co.za",
       "portfolios": [
         "fullstack",
-        "frontend"
-      ]
+        "frontend",
+        "systems"
+      ],
+      "stack": [
+        "React",
+        "TypeScript",
+        "Supabase",
+        "Vercel",
+        "AI SDK"
+      ],
+      "highlights": [
+        "Rule engines for WPA and WEPF rules, 200+ tests",
+        "Every shot stamped in the match video",
+        "Venue and table directory with photo proof"
+      ],
+      "image": "https://www.jaykimsly.co.za/projects/rack-tracker.jpg"
     },
     {
       "name": "Magobholi",
-      "description": "Responsive business website presenting the brand, its services and how to get in touch.",
+      "description": "Business website for Magobholi Solutions covering web development, CV and branding services, and custom printing, with quotes by email, phone or WhatsApp and a link to the online store.",
       "language": "TypeScript",
       "tags": [
         "business",
         "website"
       ],
-      "repo": "https://github.com/jaykimsly/magobholi",
       "url": "https://www.magobholi.co.za",
       "portfolios": [
         "services"
-      ]
+      ],
+      "stack": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "React Router"
+      ],
+      "highlights": [
+        "Home plus three service pages",
+        "Click-to-call, WhatsApp and email contact",
+        "Links through to the online store"
+      ],
+      "image": "https://www.jaykimsly.co.za/projects/magobholi.jpg"
+    },
+    {
+      "name": "Email Signature Generator",
+      "description": "Browser tool for building branded HTML email signatures for a whole team: set colours, layout and logo, preview on desktop, tablet and mobile, or bulk-generate from a CSV file.",
+      "language": "TypeScript",
+      "tags": [
+        "tool"
+      ],
+      "repo": "https://github.com/jaykimsly/email-signature-generator",
+      "url": "https://email-signature-generator-drab.vercel.app",
+      "portfolios": [
+        "frontend",
+        "services"
+      ],
+      "stack": [
+        "React",
+        "TypeScript",
+        "Create React App",
+        "Vercel"
+      ],
+      "highlights": [
+        "Bulk-generate signatures from a CSV file",
+        "Copy the HTML or download it as a file",
+        "Desktop, tablet and mobile preview"
+      ],
+      "image": "https://www.jaykimsly.co.za/projects/email-signature-generator.jpg"
+    },
+    {
+      "name": "Portfolio Hub",
+      "description": "Landing hub that sends each visitor to the right portfolio: small businesses, hiring teams or clients who need a system built. Each portfolio is built in a different framework.",
+      "language": "TypeScript",
+      "tags": [
+        "hub",
+        "portfolio"
+      ],
+      "url": "https://hub.jaykimsly.co.za",
+      "portfolios": [
+        "fullstack"
+      ],
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Supabase"
+      ],
+      "highlights": [
+        "Hides any portfolio that fails a live health check",
+        "Anonymous visit analytics in Supabase",
+        "Private analytics dashboard"
+      ],
+      "image": "https://www.jaykimsly.co.za/projects/portfolio-hub.jpg"
     },
     {
       "name": "Portfolio (Next.js)",
-      "description": "This site: a Next.js and Tailwind CSS portfolio rendered from a shared content.json.",
+      "description": "My main portfolio: experience, services, skills and projects on one page. Its content file is the single source the other five portfolio sites build from.",
       "language": "TypeScript",
       "tags": [
         "nextjs",
@@ -312,129 +397,78 @@
       "portfolios": [
         "frontend",
         "fullstack"
-      ]
-    },
-    {
-      "name": "Portfolio Hub",
-      "description": "The hub that links every framework version of this portfolio.",
-      "language": "TypeScript",
-      "tags": [
-        "hub",
-        "portfolio"
       ],
-      "repo": "https://github.com/jaykimsly/portfolio-gateway",
-      "url": "https://hub.jaykimsly.co.za",
-      "portfolios": [
-        "fullstack"
-      ]
+      "stack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Framer Motion"
+      ],
+      "highlights": [
+        "One shared content file feeds six sites",
+        "Link previews and icons for every portfolio",
+        "Scroll-snapping single page"
+      ],
+      "image": "https://www.jaykimsly.co.za/projects/portfolio-next.jpg"
     },
     {
       "name": "Portfolio (Vue)",
-      "description": "The same portfolio built with Vue.js.",
+      "description": "Services portfolio for small businesses and individuals: websites, computer repair and IT support, with call and WhatsApp contact. Built in Vue from the shared content.",
       "language": "Vue",
       "tags": [
         "vue",
         "portfolio"
       ],
-      "repo": "https://github.com/jaykimsly/portfolio-vue",
       "url": "https://vue.jaykimsly.co.za",
       "portfolios": [
         "frontend",
         "services"
-      ]
+      ],
+      "stack": [
+        "Vue 3",
+        "TypeScript",
+        "Vite",
+        "Pinia",
+        "Tailwind CSS"
+      ],
+      "highlights": [
+        "Shows only projects for the services audience",
+        "Call and WhatsApp links from shared data",
+        "Content synced from the main site on build"
+      ],
+      "image": "https://www.jaykimsly.co.za/projects/portfolio-vue.jpg"
     },
     {
       "name": "Portfolio (Blazor)",
-      "description": "The same portfolio built with Blazor WebAssembly and C#.",
+      "description": "Backend-focused portfolio built in C# with Blazor WebAssembly, for teams hiring for .NET, SQL Server and Azure work. It loads the shared portfolio content at startup.",
       "language": "C#",
       "tags": [
         "blazor",
         "portfolio"
       ],
-      "repo": "https://github.com/jaykimsly/portfolio-blazor",
       "url": "https://blazor.jaykimsly.co.za",
       "portfolios": [
         "backend"
-      ]
-    },
-    {
-      "name": "Eduscope",
-      "description": "Educational platform demo with dynamic content and a modern UI.",
-      "language": "TypeScript",
-      "tags": [
-        "education",
-        "demo"
       ],
-      "repo": "https://github.com/jaykimsly/eduscope",
-      "url": "https://eduscope.vercel.app",
-      "portfolios": [
-        "systems",
-        "frontend"
-      ]
-    },
-    {
-      "name": "Hospital Management System",
-      "description": "Full-stack hospital management system with patient records, scheduling and admin dashboards.",
-      "language": "TypeScript",
-      "tags": [
-        "healthcare",
-        "management"
+      "stack": [
+        "Blazor WebAssembly",
+        "C#",
+        ".NET 10"
       ],
-      "repo": "https://github.com/jaykimsly/Hospital-Management-System",
-      "url": "https://hospital-management-system-phi.vercel.app",
-      "portfolios": [
-        "systems",
-        "fullstack",
-        "backend"
-      ]
-    },
-    {
-      "name": "Email Signature Generator",
-      "description": "Tool for generating professional email signatures.",
-      "language": "JavaScript",
-      "tags": [
-        "tool"
+      "highlights": [
+        "C# running in the browser via WebAssembly",
+        "Typed content service filters projects",
+        "Custom build installs .NET 10 on the host"
       ],
-      "repo": "https://github.com/jaykimsly/email-signature-generator",
-      "url": "https://email-signature-generator-drab.vercel.app",
-      "portfolios": [
-        "frontend",
-        "services"
-      ]
-    },
-    {
-      "name": "Bottle Store Frontend",
-      "description": "E-commerce frontend with a product catalogue, cart and responsive UI.",
-      "language": "TypeScript",
-      "tags": [
-        "ecommerce",
-        "frontend"
-      ],
-      "repo": "https://github.com/jaykimsly/bottleStore_frontend",
-      "url": "https://bottle-store-frontend.vercel.app",
-      "portfolios": [
-        "systems",
-        "frontend"
-      ]
-    },
-    {
-      "name": "Final Project",
-      "description": "Capstone full-stack application covering end-to-end development.",
-      "language": "JavaScript",
-      "tags": [
-        "capstone"
-      ],
-      "repo": "https://github.com/jaykimsly/FinalXongie",
-      "url": "https://final-project-six-alpha.vercel.app",
-      "portfolios": [
-        "fullstack"
-      ]
+      "image": "https://www.jaykimsly.co.za/projects/portfolio-blazor.jpg"
     }
   ],
   "hub": {
     "url": "https://hub.jaykimsly.co.za",
     "title": "Five portfolios, one developer",
-    "text": "Pick the one that fits what you need. Each is built in a different framework."
+    "text": "Pick the one that fits what you need. Each is built in a different framework.",
+    "ogImage": "https://www.jaykimsly.co.za/og/hub.png"
   },
   "portfolios": [
     {
@@ -444,7 +478,8 @@
       "pitch": "Websites for small businesses, computer repair and IT support.",
       "framework": "Vue",
       "url": "https://vue.jaykimsly.co.za",
-      "status": "live"
+      "status": "live",
+      "ogImage": "https://www.jaykimsly.co.za/og/vue.png"
     },
     {
       "id": "systems",
@@ -453,7 +488,8 @@
       "pitch": "Online shops, booking and management systems, built end to end.",
       "framework": "Angular",
       "url": "https://angular.jaykimsly.co.za",
-      "status": "live"
+      "status": "live",
+      "ogImage": "https://www.jaykimsly.co.za/og/angular.png"
     },
     {
       "id": "frontend",
@@ -462,7 +498,8 @@
       "pitch": "Responsive, accessible interfaces in React, Vue and Angular.",
       "framework": "React",
       "url": "https://react.jaykimsly.co.za",
-      "status": "live"
+      "status": "live",
+      "ogImage": "https://www.jaykimsly.co.za/og/react.png"
     },
     {
       "id": "backend",
@@ -471,7 +508,8 @@
       "pitch": "APIs, databases and cloud functions in C#, .NET and SQL Server.",
       "framework": "Blazor",
       "url": "https://blazor.jaykimsly.co.za",
-      "status": "live"
+      "status": "live",
+      "ogImage": "https://www.jaykimsly.co.za/og/blazor.png"
     },
     {
       "id": "fullstack",
@@ -480,7 +518,8 @@
       "pitch": "From UI to database to pipelines: Azure, Docker and CI/CD.",
       "framework": "Svelte",
       "url": "https://svelte.jaykimsly.co.za",
-      "status": "live"
+      "status": "live",
+      "ogImage": "https://www.jaykimsly.co.za/og/svelte.png"
     }
   ]
 }

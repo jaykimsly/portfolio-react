@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePlayerStore } from "../../store/playerStore";
 import { useXP } from "../../hooks/useXP";
-import { BOSS_PROJECTS } from "../../lib/gameData";
+import { BOSS_PROJECTS, type BossProject } from "../../lib/gameData";
 import { LevelLayout } from "../../components/ui/LevelLayout";
 import { GlassCard, GlowButton, ProgressBar, XPBadge, GlowDivider } from "../../components/ui/GameUI";
 import { bossDefeatExplosion, burstConfetti } from "../../lib/confetti";
@@ -23,7 +23,7 @@ export function Level3({ onBack }: Props) {
 
   const defeatedCount = BOSS_PROJECTS.filter((b) => questsCompleted.includes(`l3_${b.id}_defeated`)).length;
 
-  const getBossHP = (boss: typeof BOSS_PROJECTS[0]) =>
+  const getBossHP = (boss: BossProject) =>
     Math.max(0, boss.hp - boss.attacks.reduce((sum, a) =>
       questsCompleted.includes(`l3_${boss.id}_${a.id}`) ? sum + a.damage : sum, 0));
 
@@ -99,8 +99,20 @@ export function Level3({ onBack }: Props) {
                         {boss.emoji} {boss.name}
                       </p>
                     </div>
-                    <div className="flex-shrink-0 text-2xl">
-                      {defeated ? "💀" : isOpen ? "🔓" : "🔒"}
+                    <div className="flex items-start gap-3 flex-shrink-0">
+                      {boss.image && (
+                        <img
+                          src={boss.image} alt="" loading="lazy" width={128} height={80}
+                          className="w-20 sm:w-32 aspect-[16/10] object-cover object-top rounded-lg border"
+                          style={{
+                            borderColor: "rgba(255,255,255,0.08)",
+                            filter: defeated ? "grayscale(0.6) brightness(0.8)" : undefined,
+                          }}
+                        />
+                      )}
+                      <div className="text-2xl">
+                        {defeated ? "💀" : isOpen ? "🔓" : "🔒"}
+                      </div>
                     </div>
                   </div>
 
@@ -143,6 +155,16 @@ export function Level3({ onBack }: Props) {
                       <div className="px-5 pb-5 space-y-3">
                         <p className="text-zinc-400 text-sm leading-relaxed">{boss.description}</p>
 
+                        {boss.highlights.length > 0 && (
+                          <ul className="space-y-1 text-sm text-zinc-400" aria-label="Highlights">
+                            {boss.highlights.map((h) => (
+                              <li key={h} className="flex gap-2">
+                                <span aria-hidden style={{ color: "#f87171" }}>▸</span>{h}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+
                         <div className="space-y-2">
                           {boss.attacks.map((atk) => {
                             const done = questsCompleted.includes(`l3_${boss.id}_${atk.id}`);
@@ -182,7 +204,7 @@ export function Level3({ onBack }: Props) {
                                 onMouseEnter={(e) => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.2)")}
                                 onMouseLeave={(e) => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)")}
                               >
-                                🔗 Live Site
+                                🔗 Live Site<span className="sr-only"> for {boss.name}</span>
                               </a>
                             )}
                             {boss.github && (
@@ -192,7 +214,7 @@ export function Level3({ onBack }: Props) {
                                 onMouseEnter={(e) => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.2)")}
                                 onMouseLeave={(e) => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)")}
                               >
-                                GitHub →
+                                GitHub<span className="sr-only"> code for {boss.name}</span> →
                               </a>
                             )}
                           </div>
