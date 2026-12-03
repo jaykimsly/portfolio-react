@@ -270,6 +270,22 @@
   ],
   "projects": [
     {
+      "name": "Rack Tracker",
+      "description": "Pool match tracker: score 9-ball and blackball on your phone, film every match as proof, and browse every venue and table in town, with an AI help assistant.",
+      "language": "TypeScript",
+      "tags": [
+        "web-app",
+        "sports",
+        "video",
+        "ai"
+      ],
+      "url": "https://racktracker.jaykimsly.co.za",
+      "portfolios": [
+        "fullstack",
+        "frontend"
+      ]
+    },
+    {
       "name": "Magobholi",
       "description": "Responsive business website presenting the brand, its services and how to get in touch.",
       "language": "TypeScript",

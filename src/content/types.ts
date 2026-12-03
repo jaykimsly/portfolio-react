@@ -57,7 +57,8 @@ export interface ProjectEntry {
   description: string;
   language: string;
   tags: string[];
-  repo: string;
+  /** Public source code, if any. Private projects leave it out and show no Code link. */
+  repo?: string;
   url: string;
   portfolios: PortfolioId[];
 }
