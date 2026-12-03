@@ -147,6 +147,18 @@ export function BootScreen() {
             >
               3–50 characters · shown on the global leaderboard
             </motion.p>
+
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.7 }}
+              className="text-zinc-400 text-sm mt-4"
+            >
+              In a hurry?{" "}
+              <a href={content.person.siteUrl} className="text-blue-400 underline underline-offset-4 hover:text-blue-300">
+                See the full profile: skills, experience and projects →
+              </a>
+            </motion.p>
           </motion.div>
         )}
 
