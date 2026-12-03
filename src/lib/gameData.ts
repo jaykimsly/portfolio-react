@@ -131,7 +131,9 @@ export const CATEGORY_COLORS: Record<SkillCategory, string> = {
 };
 
 // ── Level 3: Boss Projects ────────────────────────────────────
-export const BOSS_PROJECTS = [
+// Boss ids, HP and attacks are game data (quest ids are saved progress). The screenshot,
+// highlights and, where richer, the description and stack come from the shared content.json.
+const BOSSES = [
   {
     id: "rack_tracker",
     name: "Rack Tracker",
@@ -216,6 +218,24 @@ export const BOSS_PROJECTS = [
     ],
   },
 ];
+
+const findProject = (name: string, url: string | null) =>
+  content.projects.find((p) => (url !== null && p.url === url) || p.name === name);
+
+export const BOSS_PROJECTS = BOSSES.map((boss) => {
+  const project = findProject(boss.name, boss.url);
+  if (!project) return { ...boss, image: undefined, highlights: [] as string[] };
+  const stack = project.stack ?? [];
+  return {
+    ...boss,
+    description: project.description.length > boss.description.length ? project.description : boss.description,
+    stack: stack.length > boss.stack.length ? stack : boss.stack,
+    image: project.image,
+    highlights: (project.highlights ?? []).slice(0, 3),
+  };
+});
+
+export type BossProject = (typeof BOSS_PROJECTS)[number];
 
 // ── Level 4: Bug Hunt ─────────────────────────────────────────
 export const BUGS = [
