@@ -45,6 +45,13 @@ export function ContactPanel() {
             </a>
           </p>
         )}
+        {person.cv && (
+          <p className="mt-5">
+            <a className={linkClass} href={person.cv} download target="_blank" rel="noopener noreferrer">
+              Download CV<span className="sr-only"> (PDF)</span>
+            </a>
+          </p>
+        )}
         <p className="text-zinc-500 text-sm mt-5">{person.location}</p>
       </GlassCard>
 
