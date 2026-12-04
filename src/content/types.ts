@@ -7,6 +7,8 @@ export interface Person {
   title: string;
   location: string;
   email?: string;
+  /** Absolute URL of the downloadable CV (PDF). */
+  cv?: string;
   languages: string[];
   profileImage: string;
   aboutImage: string;
