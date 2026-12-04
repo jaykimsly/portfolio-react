@@ -35,6 +35,16 @@ export function ContactPanel() {
             </li>
           ))}
         </ul>
+        {person.email && (
+          <p className="mt-5">
+            <a
+              className="text-amber-300 underline decoration-amber-400/50 hover:decoration-amber-400 break-all"
+              href={`mailto:${person.email}`}
+            >
+              {person.email}
+            </a>
+          </p>
+        )}
         <p className="text-zinc-500 text-sm mt-5">{person.location}</p>
       </GlassCard>
 
